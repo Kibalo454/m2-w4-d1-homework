@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html>
+<head>  
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>My First Web Page (Vue)</title>
+
+  <!-- Original CSS -->
+  <link rel="stylesheet" href="demo.css">
+
+  <!-- Vue (CDN) -->
+  <script src="https://cdn.jsdelivr.net/npm/vue@2.7.14/dist/vue.js"></script>
+
+  <!-- Mobile fix: stack cards vertically on narrow screens -->
+  <style>
+    @media (max-width: 768px) {
+      .cards {
+        display: block;
+      }
+      .cards .card {
+        float: none !important;
+        width: 100% !important;
+        margin-bottom: 1rem;
+      }
+    }
+  </style>
+</head> 	
+
+<body>
+  <!-- Keep #container for CSS -->
+  <div id="container">
+    <div id="app">
+
+      <!-- Header -->
+      <header-component :title="siteBrand"></header-component>
+
+      <!-- Navigation -->
+      <nav-component :links="navLinks"></nav-component>
+
+      <!-- Main Content -->
+      <main>
+        <div class="cards">
+          <!-- Text card first -->
+          <card-text :heading="mainCard.heading" :text="mainCard.text"></card-text>
+          <!-- Image card second -->
+          <card-image :src="imageCard.src" :alt="imageCard.alt" :width="imageCard.width"></card-image>
+        </div>
+      </main>
+
+      <!-- Clear floats so footer doesn't overlap -->
+      <div style="clear: both;"></div>
+
+      <!-- Footer -->
+      <footer-component :year="footerYear"></footer-component>
+
+    </div>
+  </div>
+
+  <script>
+    // Header component
+    Vue.component('header-component', {
+      template: `
+        <header style="font-size: 60px; color: #fff;">{{ title }}</header>
+      `,
+      props: ['title']
+    });
+
+    // Navigation component
+    Vue.component('nav-component', {
+      template: `
+        <nav>
+          <ul>
+            <li v-for="link in links" :key="link.text">
+              <a :href="link.href">{{ link.text }}</a>
+            </li>
+          </ul>
+        </nav>
+      `,
+      props: ['links']
+    });
+
+    // Text card component
+    Vue.component('card-text', {
+      template: `
+        <div class="card">
+          <h1>{{ heading }}</h1>
+          <p>{{ text }}</p>
+        </div>
+      `,
+      props: ['heading','text']
+    });
+
+    // Image card component with float right on desktop
+    Vue.component('card-image', {
+      template: `
+        <div class="card" :style="cardStyle">
+          <img :src="src" :alt="alt" :width="width">
+        </div>
+      `,
+      props: ['src','alt','width'],
+      computed: {
+        cardStyle () {
+          return { float: 'right' };
+        }
+      }
+    });
+
+    // Footer component
+    Vue.component('footer-component', {
+      template: `
+        <footer>&copy; Copyright {{ year }}</footer>
+      `,
+      props: ['year']
+    });
+
+    // Main Vue instance
+    new Vue({
+      el: '#app',
+      data: {
+        siteBrand: 'My Web Site Brand',
+        navLinks: [
+          { text: 'Home',    href: 'js-demo2.html'  },
+          { text: 'About',   href: 'js-demo2b.html' },
+          { text: 'Gallery', href: 'js-demo2d.html' },
+          { text: 'Contact', href: 'js-demo2c.html' }
+        ],
+        mainCard: {
+          heading: 'My First Heading',
+          text: 'My first paragraph.'
+        },
+        imageCard: {
+          src: 'images/east-village.jpg',
+          alt: 'East Village',
+          width: 400
+        },
+        footerYear: 2021
+      }
+    });
+  </script>
+</body>
+</html>
